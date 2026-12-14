@@ -1,0 +1,14 @@
+# Production-like local run: the API plus Redis.
+#   cp .env.example .env && docker compose up --build   ->   http://localhost:8000/api/health/
+services:
+  redis:
+    image: redis:7-alpine
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+    ports: ["8000:8000"]
+    depends_on: [redis]
