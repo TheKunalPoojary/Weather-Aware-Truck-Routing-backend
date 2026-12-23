@@ -114,6 +114,8 @@ OSRM_URL = os.getenv("OSRM_URL", "https://router.project-osrm.org")
 TRUCK_DURATION_FACTOR = float(os.getenv("TRUCK_DURATION_FACTOR", "1.12"))
 PHOTON_URL = os.getenv("PHOTON_URL", "https://photon.komoot.io/api/")
 OPEN_METEO_URL = os.getenv("OPEN_METEO_URL", "https://api.open-meteo.com/v1/forecast")
+# Weather fallback when Open-Meteo refuses requests (US only). Empty disables it.
+NWS_URL = os.getenv("NWS_URL", "https://api.weather.gov")
 PLAN_CACHE_SECONDS = int(os.getenv("PLAN_CACHE_SECONDS", "3600"))
 HTTP_TIMEOUT_SECONDS = float(os.getenv("HTTP_TIMEOUT_SECONDS", "15"))
 WEATHER_CACHE_SECONDS = int(os.getenv("WEATHER_CACHE_SECONDS", "1800"))

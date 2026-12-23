@@ -12,6 +12,7 @@ from routing.domain.checkpoints import haversine_miles
 OSRM_URL = "https://osrm.test"
 OPEN_METEO_URL = "https://meteo.test/v1/forecast"
 PHOTON_URL = "https://photon.test/api/"
+NWS_URL = "https://nws.test"
 
 Weather = tuple[float, float, float]  # wind mph, rain in/hr, snow in/hr
 
@@ -22,6 +23,7 @@ def test_settings(settings):
     settings.OPEN_METEO_URL = OPEN_METEO_URL
     settings.PHOTON_URL = PHOTON_URL
     settings.HERE_API_KEY = ""
+    settings.NWS_URL = ""  # fallback off unless a test turns it on
     settings.TRUCK_DURATION_FACTOR = 1.0
     cache.clear()
     yield settings

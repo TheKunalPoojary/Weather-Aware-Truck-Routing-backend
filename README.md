@@ -151,6 +151,9 @@ Interpretation choices:
   0.25 in/hr is High. Severe's upper bound for rain and snow is inclusive because
   No Travel starts strictly above 1.00 / 3.0.
 - Rain = Open-Meteo `rain + showers` (liquid only, so snow is not counted twice).
+- If Open-Meteo refuses a request (its free daily limit is per IP, which shared hosts can
+  exhaust), weather comes from the US National Weather Service instead: US only, on a coarser
+  0.5° grid.
 - Wind = sustained 10 m wind speed.
 - Checkpoint risk = worst of wind (after load rules), rain and snow.
 - Checkpoints sit at mile 0, N, 2N, … and at the destination. Each one covers half the gap to

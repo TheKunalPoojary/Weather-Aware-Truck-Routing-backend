@@ -9,6 +9,7 @@
 """
 
 import asyncio
+import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
@@ -19,6 +20,9 @@ from django.core.cache import cache
 from routing.domain.models import LatLon, WeatherSample
 
 from .errors import ExternalServiceError
+from .nws import fetch_nws
+
+logger = logging.getLogger(__name__)
 
 GRID_DEG = 0.1
 CHUNK_SIZE = 100
@@ -118,10 +122,17 @@ async def fetch_forecasts(
 
     chunks = [missing[i : i + CHUNK_SIZE] for i in range(0, len(missing), CHUNK_SIZE)]
     fetched: dict[LatLon, ForecastSeries] = {}
-    for chunk, series_list in zip(
-        chunks, await asyncio.gather(*(run(c) for c in chunks)), strict=True
-    ):
-        fetched.update(zip(chunk, series_list, strict=True))
+    try:
+        for chunk, series_list in zip(
+            chunks, await asyncio.gather(*(run(c) for c in chunks)), strict=True
+        ):
+            fetched.update(zip(chunk, series_list, strict=True))
+    except ExternalServiceError as exc:
+        if not settings.NWS_URL:
+            raise
+        logger.warning("%s; using the National Weather Service instead", exc)
+        fallback = await fetch_nws(client, missing, first, last)
+        fetched = {cell: ForecastSeries(*series) for cell, series in fallback.items()}
 
     if fetched:
         await cache.aset_many(
